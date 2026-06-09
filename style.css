@@ -1,0 +1,371 @@
+:root {
+  --text-primary: #303030;
+  --text-secondary: #a3a3a3;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter18pt-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter';
+  src: url('fonts/Inter18pt-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  min-height: 100vh;
+}
+
+.calculator {
+  max-width: 800px;
+  width: 100%;
+}
+
+.calculator-title {
+  margin: 50px 0 30px;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+section {
+  border: 1px solid #e7e7e7;
+  border-radius: 15px;
+  padding: 16px 30px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* .incomes-list,
+.expenses-list,
+.savings-list {
+  min-height: 150px;
+} */
+
+.incomes-container,
+.expenses-container,
+.savings-container,
+.result-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.incomes-title,
+.expenses-title,
+.savings-title,
+.result-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.item-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 700px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+
+.item-description,
+.item-sum,
+.item-yearly {
+  display: flex;
+  align-items: center;
+}
+
+.result-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+input {
+  border: 1px solid #a3a3a3;
+  border-radius: 6px;
+  padding: 4px;
+  transition: border-color 0.3s;
+  width: 200px;
+}
+
+.input-description,
+.input-sum,
+.input-yearly {
+  flex: 1;
+  min-width: 0;
+  max-width: 200px;
+}
+
+input:hover {
+  outline: none;
+  border-color: #5f5f5f;
+}
+
+input:focus {
+  outline: none;
+  border-color: #494949;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+input::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+input::-webkit-input-placeholder {
+  color: var(--text-secondary);
+}
+
+input::-moz-placeholder {
+  color: var(--text-secondary);
+}
+
+
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.delete-btn svg {
+  display: block;
+}
+
+.incomes-add,
+.expenses-add,
+.savings-add {
+  background: #303030;
+  color: rgb(255, 255, 255);
+  border: 1px solid #303030;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 10px;
+  /* min-height: 40px; */
+}
+
+.incomes-add:hover,
+.expenses-add:hover,
+.savings-add:hover {
+  background: transparent;
+  color: #303030;
+  border: 1px solid #303030;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.incomes-add:active,
+.expenses-add:active,
+.savings-add:active {
+  background: #303030;
+  color: rgb(255, 255, 255);
+  border: 1px solid #303030;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+
+}
+
+.incomes-add:focus,
+.expenses-add:focus,
+.savings-add:focus {
+  background: #303030;
+  color: rgb(255, 255, 255);
+  border: 1px solid #303030;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.incomes-total,
+.expenses-total,
+.savings-total {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.result-subtitle {
+  margin-bottom: 10px;
+}
+
+.result-item__description {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.result-item__sum {
+  color: rgb(0, 136, 52);
+  font-weight: 600;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
+.result-info {
+  margin: 10px 0;
+}
+
+
+@media (max-width: 850px) {
+  body {
+    padding: 0 15px;
+  }
+
+  .calculator-title {
+    font-size: 1.8rem;
+    margin: 30px 0 20px;
+  }
+
+  section {
+    padding: 12px 20px;
+  }
+
+  .input-description {
+    max-width: 160px;
+  }
+
+  .input-sum,
+  .input-yearly {
+    max-width: 140px;
+  }
+
+  .item-row {
+    max-width: 100%;
+    gap: 8px;
+  }
+}
+
+
+@media (max-width: 550px) {
+  body {
+    padding: 10px;
+  }
+
+  .calculator {
+    max-width: 100%;
+  }
+
+  .calculator-title {
+    font-size: 1.3rem;
+    margin: 20px 0 15px;
+  }
+
+  section {
+    padding: 10px 15px;
+    margin-bottom: 15px;
+  }
+
+  .incomes-title,
+  .expenses-title,
+  .savings-title,
+  .result-title {
+    font-size: 1.2rem;
+  }
+
+  .incomes-add,
+  .expenses-add,
+  .savings-add {
+    max-width: 300px;
+    padding: 10px;
+  }
+
+  .result-item {
+    max-width: 100%;
+  }
+
+  .result-item__sum span {
+    font-size: 1rem;
+  }
+
+  .item-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto auto;
+    gap: 8px;
+    border: 1px solid #a3a3a3;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  .item-description,
+  .item-sum,
+  .item-yearly {
+    width: 100%;
+    max-width: 100%;
+    grid-column: 1;
+  }
+
+  .input-description {
+    grid-row: 1;
+  }
+
+  .input-sum {
+    grid-row: 2;
+  }
+
+  .input-yearly {
+    grid-row: 3;
+  }
+
+  .input-description,
+  .input-sum,
+  .input-yearly {
+    width: 100%;
+    max-width: 100%;
+  }
+  .delete-btn {
+    grid-column: 2;
+    grid-row: 1 / -1; 
+    align-self: center;
+    position: static; 
+    width: 32px;
+    height: 32px;
+  }
+}

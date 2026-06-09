@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal budjet calculator</title>
+    <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="calculator">
+        <header class="calculator-header">
+            <h1 class="calculator-title">Калькулятор личного бюджета</h1>
+        </header>
+
+        <section class="incomes" id="income-section">
+            <div class="incomes-container">
+                <h2 class="incomes-title">Доходы</h2>
+                <div class="incomes-subtitle">Укажите все возможные источники дохода</div>
+
+                <div id="incomes-list"></div>
+
+                <button type="button" class="incomes-add" id="add-incomes-btn">+ Добавить источник дохода
+                </button>
+
+                <div class="incomes-total">
+                    <span>Общий доход:</span>
+                    <span id="total-income">0 руб/мес</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="expenses" id="expenses-section">
+            <div class="expenses-container">
+                <h2 class="expenses-title">Расходы</h2>
+                <div class="expenses-subtitle">Укажите все обязательные ежемесячные расходы</div>
+
+                <div id="expenses-list"></div>
+
+                <button type="button" class="expenses-add" id="add-expenses-btn">+ Добавить источник расходов
+                </button>
+
+                <div class="expenses-total">
+                    <span>Общие расходы:</span>
+                    <span id="total-expenses">0 руб/мес</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="piggy-bank" id="savings-section">
+            <div class="savings-container">
+                <h2 class="savings-title">Копилка</h2>
+                <div class="savings-subtitle">Укажите сумму, которую хотите ежемесячно откладывать на мечту</div>
+
+                <div id="savings-list"></div>
+
+                <button type="button" class="savings-add" id="add-savings-btn">+ Добавить цель накоплений
+                </button>
+
+                <div class="savings-total">
+                    <span>Всего откладываем:</span>
+                    <span id="total-savings">0 руб/мес</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="free-money" id="result-section">
+            <div class="result-container">
+                <h2 class="result-title">Можно тратить</h2>
+                <div class="result-subtitle">Деньги, которые можно тратить</div>
+
+                <div class="result-item">
+                    <div class="result-item__description">
+                        Лимит на месяц:
+                    </div>
+                    <div class="result-item__sum">
+                        <span id="monthly-limit">0 руб/мес</span>
+                    </div>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-item__description">
+                        Бюджет на день:
+                    </div>
+                    <div class="result-item__sum">
+                        <span id="daily-budget">0 руб/день</span>
+                    </div>
+                </div>
+
+                <div class="result-info" id="current-month">
+                    Текущий месяц: <span id="month-name"></span> (<span id="days-count"></span> дней)
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+</body>
+
+</html>
